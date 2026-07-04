@@ -1,0 +1,316 @@
+:root {
+  --sky-a: #1b2a4a;
+  --sky-b: #4a6fa5;
+  --accent: #ffb84d;
+  --accent-soft: rgba(255, 184, 77, 0.35);
+  --glass: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --text-primary: #f5f8ff;
+  --text-muted: #aab6cc;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: #0b1224;
+}
+
+.sky-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 20% 15%, var(--accent-soft), transparent 45%),
+    linear-gradient(160deg, var(--sky-a), var(--sky-b));
+  transition: background 1.4s ease;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 10% 20%, #fff 100%, transparent),
+    radial-gradient(1px 1px at 30% 65%, #fff 100%, transparent),
+    radial-gradient(1.5px 1.5px at 50% 30%, #fff 100%, transparent),
+    radial-gradient(1px 1px at 70% 80%, #fff 100%, transparent),
+    radial-gradient(1.5px 1.5px at 85% 15%, #fff 100%, transparent),
+    radial-gradient(1px 1px at 90% 55%, #fff 100%, transparent),
+    radial-gradient(1px 1px at 15% 85%, #fff 100%, transparent),
+    radial-gradient(1.5px 1.5px at 60% 10%, #fff 100%, transparent);
+  background-repeat: no-repeat;
+}
+
+.stars.show {
+  opacity: 0.8;
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  width: 90%;
+  max-width: 420px;
+  color: var(--text-primary);
+  margin: 60px auto 0;
+  border-radius: 28px;
+  padding: 34px 32px 38px;
+  text-align: center;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 25px 60px -20px rgba(0, 0, 0, 0.55);
+  animation: cardIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.search {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.search input {
+  border: none;
+  outline: none;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text-primary);
+  padding: 0 22px;
+  height: 54px;
+  border-radius: 30px;
+  flex: 1;
+  margin-right: 12px;
+  font-size: 15px;
+  font-family: "Poppins", sans-serif;
+  border: 1px solid var(--glass-border);
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease;
+}
+.search input::placeholder {
+  color: var(--text-muted);
+}
+.search input:focus {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: var(--accent);
+}
+.search button {
+  border: none;
+  outline: none;
+  background: var(--accent);
+  color: #17233f;
+  border-radius: 50%;
+  height: 54px;
+  width: 54px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease;
+}
+.search button:hover {
+  transform: scale(1.06);
+  filter: brightness(1.08);
+}
+.search button:active {
+  transform: scale(0.94);
+}
+.search button i {
+  font-size: 16px;
+}
+
+.local-time {
+  margin-top: 20px;
+  padding: 12px 18px;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.18);
+  border: 1px solid var(--glass-border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.local-time-label {
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-align: left;
+}
+.local-time-label i {
+  margin-right: 5px;
+}
+.local-time-display {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.local-time-clock {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.local-time-date {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: right;
+}
+.icon-wrap {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  margin: 26px auto 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.icon-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent-soft), transparent 70%);
+  animation: pulse 3.2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(0.92);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+}
+.weather-icon {
+  position: relative;
+  font-size: 76px;
+  animation: float 4s ease-in-out infinite;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.35));
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.temp {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 72px;
+  font-weight: 600;
+  letter-spacing: -1px;
+  line-height: 1;
+  margin-top: 6px;
+  transition: opacity 0.3s ease;
+}
+
+.condition {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-top: 4px;
+  letter-spacing: 0.3px;
+}
+
+.city {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 26px;
+  font-weight: 500;
+  margin-top: 6px;
+  color: var(--text-primary);
+}
+
+.details {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 34px;
+  background: rgba(0, 0, 0, 0.16);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  padding: 16px 22px;
+}
+.details .col {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  flex: 1;
+}
+.divider {
+  width: 1px;
+  height: 34px;
+  background: var(--glass-border);
+  margin: 0 10px;
+}
+.col-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.humidity,
+.wind {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.col-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+@media (max-width: 420px) {
+  .container {
+    margin-top: 30px;
+    padding: 28px 22px 30px;
+  }
+  .temp {
+    font-size: 60px;
+  }
+}
+
+/* Hormati preferensi reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  .weather-icon,
+  .icon-glow,
+  .container {
+    animation: none !important;
+  }
+}

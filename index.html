@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Poppins:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <title>Weather App</title>
+  </head>
+  <body>
+    <!-- LAPISAN LANGIT AMBIENT (signature background, warnanya berubah sesuai cuaca & siang/malam kota) -->
+    <div class="sky-layer" id="skyLayer"></div>
+    <div class="stars" id="stars"></div>
+
+    <div class="container" id="weatherCard">
+      <!-- SEARCH BAR -->
+      <div class="search">
+        <input
+          type="text"
+          placeholder="Cari nama kota di dunia..."
+          spellcheck="false"
+          id="cityInput"
+        />
+        <button id="searchBtn">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+      </div>
+      <div class="local-time">
+        <span class="local-time-label"
+          ><i class="fa-regular fa-clock"></i> Waktu Lokal</span
+        >
+        <div class="local-time-display">
+          <span class="local-time-clock" id="clock">--:--:--</span>
+          <span class="local-time-date" id="dateText">-- --- ----</span>
+        </div>
+      </div>
+
+      <div class="weather">
+        <div class="icon-wrap">
+          <div class="icon-glow"></div>
+          <div class="weather-icon" id="weatherIcon"></div>
+        </div>
+        <h1 class="temp" id="temp">--°</h1>
+        <p class="condition" id="condition">Menunggu pencarian...</p>
+        <h2 class="city" id="city">Cari kotamu</h2>
+
+        <div class="details">
+          <div class="col">
+            <div class="col-icon"><i class="fa-solid fa-droplet"></i></div>
+            <div>
+              <p class="humidity" id="humidity">--%</p>
+              <p class="col-label">Kelembapan</p>
+            </div>
+          </div>
+          <div class="divider"></div>
+          <div class="col">
+            <div class="col-icon"><i class="fa-solid fa-wind"></i></div>
+            <div>
+              <p class="wind" id="wind">-- Km/h</p>
+              <p class="col-label">Angin</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
